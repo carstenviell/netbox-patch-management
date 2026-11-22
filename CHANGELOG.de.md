@@ -5,6 +5,9 @@
 Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach [SemVer](https://semver.org/lang/de/).
 
 ## [Unveröffentlicht]
+### Geändert
+- Geräte-/VM-Seiten: Der Bereich *Patch-Management* steht nicht mehr unter der Rack-Ansicht, sondern kompakter in der linken Spalte; statt der letzten Protokolleinträge gibt es den Link *Patch-Protokoll*.
+
 ### Offen
 - baramundi-Backend am echten bMS verifizieren (Job-Start, ob `POST JobInstances` ohne `/Start` schon ausführt).
 - PowerShell lokal: `pwsh` ist im Test-Image nicht installiert, getestet nur mit Fake-Executable. SSH ohne Testhost ungetestet.

@@ -142,8 +142,8 @@ Die Feldbezeichnungen werden in der `LANGUAGE_CODE` der Instanz angelegt und las
    - **Impact der Auswahl**: öffnet die Impact-Analyse (Szenario Wartung)
    - **Als gepatcht erfassen**: Datum + Pflicht-Kommentar, schreibt das Patch-Protokoll (nur Systeme ohne EMS-Daten)
    - **Über &lt;EMS&gt; starten**: nur mit eingerichtetem Backend und der Berechtigung `start_patch_job`
-4. Detailseiten von Geräten/VMs zeigen einen Bereich *Patch-Management* mit Fälligkeit, Sperre, EMS-Status, letzten
-   Protokolleinträgen und Aktionen.
+4. Detailseiten von Geräten/VMs zeigen in der linken Spalte eine Karte *Patch-Management* mit Fälligkeit, Sperre,
+   EMS-Status und Aktionen (Patch-Protokoll als Link).
 
 ### Schnittstelle zu netbox-dependencies
 

@@ -29,19 +29,6 @@
       <td>{% if locked %}<span class="badge text-bg-warning">{% trans "Locked" %}</span>{% else %}{% trans "No" %}{% endif %}</td>
     </tr>
   </table>
-  {% if logs %}
-    <table class="table table-sm mb-0">
-      <thead><tr><th>{% trans "Date" %}</th><th>{% trans "Status" %}</th><th>{% trans "Source" %}</th><th>{% trans "User" %}</th></tr></thead>
-      {% for log in logs %}
-        <tr>
-          <td>{{ log.date }}</td>
-          <td><span class="badge text-bg-{{ log.get_status_color }}">{{ log.get_status_display }}</span></td>
-          <td>{{ log.source }}</td>
-          <td>{{ log.user_name|placeholder }}</td>
-        </tr>
-      {% endfor %}
-    </table>
-  {% endif %}
   <div class="card-footer d-flex flex-wrap gap-1 justify-content-end">
     <a href="{{ log_url }}" class="btn btn-sm btn-outline-secondary">{% trans "Patch log" %}</a>
     {% if impact_url %}<a href="{{ impact_url }}" class="btn btn-sm btn-outline-primary">{% trans "Maintenance impact" %}</a>{% endif %}

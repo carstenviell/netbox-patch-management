@@ -5,6 +5,9 @@
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/).
 
 ## [Unreleased]
+### Changed
+- Device/VM pages: the *Patch Management* panel moved from below the rack elevations to the left column and is more compact; the latest log entries are replaced by the *Patch log* link.
+
 ### Open
 - Verify the baramundi backend against a real bMS (job start; whether `POST JobInstances` already runs without `/Start`).
 - PowerShell local: `pwsh` is not installed in the test image, tested only with a fake executable. SSH untested without a test host.

@@ -140,7 +140,7 @@ Labels are created in the instance's `LANGUAGE_CODE`. Rename them in *Customizat
    - **Impact of selection**: opens the impact analysis (maintenance scenario)
    - **Record as patched**: date + mandatory comment, writes the patch log (systems without EMS data only)
    - **Start via &lt;EMS&gt;**: only with a configured backend and the permission `start_patch_job`
-4. Device/VM detail pages show a *Patch Management* panel with due date, lock, EMS status, latest log entries and actions.
+4. Device/VM detail pages show a *Patch Management* card in the left column with due date, lock, EMS status and actions (patch log as a link).
 
 ### Interface to netbox-dependencies
 
