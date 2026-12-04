@@ -8,7 +8,7 @@ from django.contrib.contenttypes.models import ContentType
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils.translation import gettext as _
-from django.utils.translation import gettext_lazy as _l
+from django.utils.translation import gettext_lazy
 from django.views import View
 
 from dcim.models import Device
@@ -72,9 +72,9 @@ def return_url(request, default):
 
 class UpdateClassPanel(ObjectAttributesPanel):
     name = attrs.TextAttr('name')
-    interval_days = attrs.NumericAttr('interval_days', label=_l('Interval (days)'))
+    interval_days = attrs.NumericAttr('interval_days', label=gettext_lazy('Interval (days)'))
     maintenance_window = attrs.TextAttr('maintenance_window')
-    backend_job_ref = attrs.TextAttr('backend_job_ref', label=_l('Backend job'))
+    backend_job_ref = attrs.TextAttr('backend_job_ref', label=gettext_lazy('Backend job'))
     description = attrs.TextAttr('description')
 
 
@@ -95,7 +95,7 @@ class UpdateClassView(generic.ObjectView):
         right_panels=[CommentsPanel(), CustomFieldsPanel()],
         bottom_panels=[ObjectsTablePanel('netbox_patch_management.patchlog',
                                          filters={'update_class_id': lambda ctx: ctx['object'].pk},
-                                         title=_l('Patch log'))],
+                                         title=gettext_lazy('Patch log'))],
     )
 
 

@@ -321,6 +321,9 @@ msgstr "Abgebrochen"
 msgid "name"
 msgstr "Name"
 
+msgid "Interval (days)"
+msgstr "Intervall (Tage)"
+
 msgid "interval (days)"
 msgstr "Intervall (Tage)"
 

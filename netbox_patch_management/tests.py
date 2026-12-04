@@ -1,6 +1,8 @@
+import gettext
 import json
 import logging
 import os
+import re
 import stat
 import sys
 import tempfile
@@ -149,8 +151,6 @@ class ManualTests(Base):
 class TranslationTests(TestCase):
     def test_compiled_catalog_is_current(self):
         """django.mo is shipped (no gettext needed on the target) - it must contain every translated msgid."""
-        import gettext
-        import re
         base = os.path.join(os.path.dirname(__file__), 'locale', 'de', 'LC_MESSAGES')
         po = open(os.path.join(base, 'django.po'), encoding='utf-8').read()
         with open(os.path.join(base, 'django.mo'), 'rb') as f:
@@ -159,6 +159,19 @@ class TranslationTests(TestCase):
                    if m.replace('\\"', '"') not in catalog]
         self.assertEqual(missing, [], 'django.mo is outdated - run msgfmt (see CLAUDE.md)')
         self.assertEqual(re.findall(r'^#, .*fuzzy.*\n(?:#\|.*\n)*msgid "(.*)"', po, re.M), [], 'fuzzy (guessed) translations - fix them')
+
+    def test_all_texts_are_translated(self):
+        """Finds texts that makemessages misses (e.g. gettext_lazy imported under another name)."""
+        base_dir = os.path.dirname(__file__)
+        with open(os.path.join(base_dir, 'locale', 'de', 'LC_MESSAGES', 'django.mo'), 'rb') as f:
+            catalog = gettext.GNUTranslations(f)._catalog
+        missing = set()
+        for name in os.listdir(base_dir):
+            if name.endswith('.py') and name != 'tests.py':
+                with open(os.path.join(base_dir, name), encoding='utf-8') as f:
+                    texts = re.findall(r"\b(?:_\w?|gettext\w*)\('([^'\\]+)'\)", f.read())
+                missing |= {t for t in texts if t not in catalog}
+        self.assertEqual(missing, set())
 
 
 class GuardTests(Base):
