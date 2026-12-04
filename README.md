@@ -15,7 +15,7 @@
 - **Patch log**: every recorded patch (date, user, comment, source, status) - filterable and exportable;
   `last_patched` is only ever set through the log, and changes appear in the NetBox changelog
 - **Pluggable backends**: start patch jobs in an endpoint-management system and track their status
-  (built in: REST API, PowerShell local/SSH; baramundi via the plugin netbox-baramundi – not published yet)
+  (built in: REST API, PowerShell local/SSH; baramundi via the plugin [netbox-baramundi](https://github.com/carstenviell/netbox-baramundi))
 
 ## Requirements
 
@@ -27,7 +27,7 @@
 - Optional: an endpoint-management system (see [below](#endpoint-management-systems-ems))
 
 The plugin is not published on PyPI – install it from the GitHub release archive (no `git` needed).
-Replace `v0.3.0` with the [release](https://github.com/carstenviell/netbox-patch-management/releases) you want.
+Replace `v0.3.1` with the [release](https://github.com/carstenviell/netbox-patch-management/releases) you want.
 
 ## Installation
 
@@ -35,10 +35,10 @@ Replace `v0.3.0` with the [release](https://github.com/carstenviell/netbox-patch
 
 ```bash
 sudo /opt/netbox/venv/bin/pip install \
-  https://github.com/carstenviell/netbox-patch-management/archive/refs/tags/v0.3.0.tar.gz
+  https://github.com/carstenviell/netbox-patch-management/archive/refs/tags/v0.3.1.tar.gz
 
 # keep the plugin when NetBox is upgraded (upgrade.sh reinstalls local_requirements.txt)
-echo "https://github.com/carstenviell/netbox-patch-management/archive/refs/tags/v0.3.0.tar.gz" | \
+echo "https://github.com/carstenviell/netbox-patch-management/archive/refs/tags/v0.3.1.tar.gz" | \
   sudo tee -a /opt/netbox/local_requirements.txt
 ```
 
@@ -75,7 +75,7 @@ sudo systemctl restart netbox netbox-rq
 `plugin_requirements.txt`:
 
 ```text
-https://github.com/carstenviell/netbox-patch-management/archive/refs/tags/v0.3.0.tar.gz
+https://github.com/carstenviell/netbox-patch-management/archive/refs/tags/v0.3.1.tar.gz
 ```
 
 `Dockerfile-Plugins`:
@@ -170,7 +170,7 @@ Systems with a patch date from the EMS cannot be recorded manually. Systems the 
 
 | Backend | Use |
 |---|---|
-| baramundi | Requires the plugin netbox-baramundi (not published yet; connection settings and endpoint mapping live there). Requires **baramundi bConnect API v2**. |
+| baramundi | Requires the plugin [netbox-baramundi](https://github.com/carstenviell/netbox-baramundi) (connection settings and endpoint mapping live there). Requires **baramundi bConnect API v2**. |
 | REST API | Generic HTTP/JSON EMS: URL and body templates (Jinja2, sandboxed; variables `obj`, `cf`, `job_ref`, `external_id`), values via dotted JSON paths (`data.0.id`), status mapping `raw=succeeded|failed|cancelled|started`. Token from an environment variable, sent via HTTPS only. |
 | PowerShell | Local `pwsh` (`pwsh_path`) in the NetBox worker container (install PowerShell in your image), script below `script_root`. |
 | PowerShell (SSH) | Script on a remote host via OpenSSH, absolute key file and pinned `known_hosts` file (unknown hosts are refused). Remote paths must not contain spaces. |

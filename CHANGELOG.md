@@ -5,16 +5,17 @@
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/).
 
 ## [Unreleased]
+### Open
+- Verify the baramundi backend against a real bMS (job start; whether `POST JobInstances` already runs without `/Start`).
+- PowerShell local: `pwsh` is not installed in the test image, tested only with a fake executable. SSH untested without a test host.
+
+## [0.3.1] – 2026-12-04
 ### Changed
 - Device/VM pages: the *Patch Management* panel moved from below the rack elevations to the left column and is more compact; the latest log entries are replaced by the *Patch log* link.
 
 ### Fixed
 - German translation: the field *Interval (days)* on the update class page appeared in English.
-
-### Open
-- Verify the baramundi backend against a real bMS (job start; whether `POST JobInstances` already runs without `/Start`).
-- PowerShell local: `pwsh` is not installed in the test image, tested only with a fake executable. SSH untested without a test host.
-- Publish netbox-baramundi (local only so far).
+- README: netbox-baramundi has been published and is now linked.
 
 ## [0.3.0] – 2026-11-22
 ### Changed
